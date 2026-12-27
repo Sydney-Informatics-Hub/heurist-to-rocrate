@@ -6,12 +6,12 @@ namespace UtilityCli\Input;
 class ExcelReader
 {
     /**
-     * @var \PHPExcel_Reader_Excel2007
+     * @var \PhpOffice\PhpSpreadsheet\Reader\IReader
      */
     private $phpExcelReader;
 
     /**
-     * @var \PHPExcel
+     * @var \PhpOffice\PhpSpreadsheet\Spreadsheet
      */
     private $phpExcelObj;
 
@@ -21,7 +21,7 @@ class ExcelReader
      */
     public function __construct($filePath)
     {
-        $this->phpExcelReader = \PHPExcel_IOFactory::createReader('Excel2007');
+        $this->phpExcelReader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader('Xlsx');
         $this->phpExcelReader->setReadDataOnly(true);
         $this->phpExcelObj = $this->phpExcelReader->load($filePath);
     }
